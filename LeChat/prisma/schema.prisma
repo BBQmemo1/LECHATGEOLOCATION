@@ -14,3 +14,60 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model User {
+  id             Int              @id @default(autoincrement())
+  username       String           @unique
+  email          String           @unique
+  password       String
+  created_at     DateTime         @default(now())
+
+  // relations
+  sessionsOwned  Session[]        @relation("SessionOwner")
+  sessionPlayers SessionPlayer[]
+  playerLocations PlayerLocation[]
+}
+
+model Session {
+  id             Int              @id @default(autoincrement())
+  roomname       String           @unique
+  code           Int
+  owner_user_id  Int
+  is_public      Boolean?
+  created_at     DateTime         @default(now())
+
+  // relation avec User (owner)
+  owner          User             @relation("SessionOwner", fields: [owner_user_id], references: [id])
+
+  // relations
+  players        SessionPlayer[]
+  locations      PlayerLocation[]
+}
+
+model SessionPlayer {
+  id             Int              @id @default(autoincrement())
+  session_id     Int
+  user_id        Int
+  joined_at      DateTime
+
+  // relations
+  session        Session          @relation(fields: [session_id], references: [id])
+  user           User             @relation(fields: [user_id], references: [id])
+
+  @@unique([session_id, user_id]) // un joueur ne peut être que 1x par session
+}
+
+model PlayerLocation {
+  id             Int              @id @default(autoincrement())
+  user_id        Int
+  session_id     Int
+  latitude       Decimal          @db.Decimal(10, 7)
+  longitude      Decimal          @db.Decimal(10, 7)
+  updated_at     DateTime         @default(now())
+
+  // relations
+  user           User             @relation(fields: [user_id], references: [id])
+  session        Session          @relation(fields: [session_id], references: [id])
+
+  @@unique([user_id, session_id]) 
+}
+

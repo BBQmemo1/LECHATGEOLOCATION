@@ -2,9 +2,23 @@ const path = require("path");
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
+const mysql = require("mysql2");
 
 // env variable
 dotenv.config({ path: "./config.env" });
+
+//db
+const pool = mysql.createConnection({
+  host: "localhost",
+  user: "root",
+  password: "12345678",
+  database: "LECHAT",
+});
+
+pool.connect((err) => {
+  if (err) throw err;
+  console.log("Connected!");
+});
 
 const app = express();
 
