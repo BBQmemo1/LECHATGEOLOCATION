@@ -1,15 +1,17 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
+const pool = global.db;
+
 // inscription
 const register = async (req, res) => {
   try {
+    console.log("body ok", req.body);
     //champ obligatoire
     const { username, password, email } = req.body;
     if (!username || !password || !email) {
       return res.status(400).json({
-        success: false,
-        message: "champ obligatoire",
+        error: "champ vide ou erreur",
       });
     }
 
@@ -24,4 +26,9 @@ const register = async (req, res) => {
 
 //connexion
 
-//logout
+const login = async (req, res) => {};
+
+module.exports = {
+  register,
+  login,
+};

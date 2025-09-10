@@ -2,23 +2,30 @@ const path = require("path");
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
-const mysql = require("mysql2");
+const mysql = require("mysql2/promise");
 
 // env variable
 dotenv.config({ path: "./config.env" });
 
-//db
-const pool = mysql.createConnection({
+//config db
+const pool = mysql.createPool({
   host: process.env.MYSQL_HOST,
   user: process.env.MYSQL_USER,
   password: process.env.MYSQL_PASSW,
   database: process.env.MYSQL_DDB,
 });
 
-pool.connect((err) => {
-  if (err) throw err;
-  console.log("Connected!");
-});
+global.db = pool;
+
+pool
+  .getConnection()
+  .then((connection) => {
+    console.log("ddb connected");
+    connection.release();
+  })
+  .catch((err) => {
+    console.error("erreur", err.message);
+  });
 
 const app = express();
 
