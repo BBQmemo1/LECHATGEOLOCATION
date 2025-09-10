@@ -7,6 +7,11 @@ const mysql = require("mysql2/promise");
 // env variable
 dotenv.config({ path: "./config.env" });
 
+const app = express();
+
+app.use(express.json());
+app.use(cors());
+
 //config db
 const pool = mysql.createPool({
   host: process.env.MYSQL_HOST,
@@ -27,19 +32,20 @@ pool
     console.error("erreur", err.message);
   });
 
-const app = express();
+// routes
+app.use("/api/users", require("./routes/users"));
+app.use("/api/auth", require("./routes/auth"));
 
-// Body parser
-app.use(express.json());
+// Route de test
+app.get("/api", (req, res) => {
+  res.json({
+    message: "API fonctionnelle !",
+    version: "1.0.0",
+    timestamp: new Date().toISOString(),
+  });
+});
 
-// Enable cors
-app.use(cors());
-
-// Routes
-app.use("/api", require("./routes/users"));
-app.use("/api", require("./routes/auth"));
-
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
 app.listen(PORT, () =>
   console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`)
