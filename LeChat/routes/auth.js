@@ -1,5 +1,10 @@
 const express = require("express");
-const { getAuth, register, login } = require("../controllers/auth");
+const {
+  getAuth,
+  register,
+  login,
+  getAllUsers,
+} = require("../controllers/auth");
 
 const router = express.Router();
 
@@ -8,5 +13,7 @@ const router = express.Router();
 router.post("/register", register);
 //connexion
 router.post("/login", login);
+//alluser
+router.get("/all", getAllUsers);
 
 module.exports = router;

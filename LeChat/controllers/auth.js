@@ -21,13 +21,13 @@ const register = async (req, res) => {
 
     // AJOUTER : Vérifier si l'utilisateur existe déjà
     const [existingUsers] = await connection.execute(
-      "SELECT id FROM users WHERE email = ? OR username = ?",
+      "SELECT id FROM user WHERE email = ? OR username = ?",
       [email, username]
     );
 
     if (existingUsers.length > 0) {
       return res.status(400).json({
-        error: "Utilisateur déjà existant",
+        error: " user existant",
       });
     }
 
@@ -36,7 +36,7 @@ const register = async (req, res) => {
 
     // AJOUTER : Insérer l'utilisateur
     const [result] = await connection.execute(
-      "INSERT INTO users (username, email, password) VALUES (?, ?, ?)",
+      "INSERT INTO user (username, email, password) VALUES (?, ?, ?)",
       [username, email, hashedPassword]
     );
 
@@ -49,7 +49,7 @@ const register = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: "Utilisateur créé",
+      message: "user créé",
       token,
       user: {
         id: result.insertId,
@@ -70,9 +70,98 @@ const register = async (req, res) => {
 
 //connexion
 
-const login = async (req, res) => {};
+const login = async (req, res) => {
+  let connection;
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({
+        error: "email et mdp requis",
+      });
+    }
+
+    connection = await pool.getConnection();
+
+    const [users] = await connection.execute(
+      "SELECT * FROM user WHERE email = ?",
+      [email]
+    );
+
+    if (users.length === 0) {
+      return res.status(401).json({
+        error: "id invalid",
+      });
+    }
+
+    const user = users[0];
+
+    // Vérifier le mot de passe
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordValid) {
+      return res.status(401).json({
+        error: "id invalid",
+      });
+    }
+
+    // Générer le token
+    const token = jwt.sign(
+      { id: user.id },
+      process.env.JWT_SECRET || "votre_secret_key",
+      { expiresIn: "30d" }
+    );
+
+    res.status(200).json({
+      success: true,
+      token,
+      user: {
+        id: user.id,
+        username: user.username,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    console.error("Erreur login:", error);
+    res.status(500).json({
+      success: false,
+      message: "erreur",
+    });
+  } finally {
+    if (connection) connection.release();
+  }
+};
+
+// all users
+const getAllUsers = async (req, res) => {
+  let connection;
+  try {
+    connection = await pool.getConnection();
+
+    // Récupérer tous les utilisateurs
+    const [users] = await connection.execute(
+      "SELECT id, username, email, created_at FROM user ORDER BY created_at DESC"
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "user recup",
+      count: users.length,
+      users: users,
+    });
+  } catch (error) {
+    console.error("Erreur getAllUsers:", error);
+    res.status(500).json({
+      success: false,
+      message: "erreur",
+    });
+  } finally {
+    if (connection) connection.release();
+  }
+};
 
 module.exports = {
   register,
   login,
+  getAllUsers,
 };
