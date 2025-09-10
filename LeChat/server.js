@@ -9,10 +9,10 @@ dotenv.config({ path: "./config.env" });
 
 //db
 const pool = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "12345678",
-  database: "LECHAT",
+  host: process.env.MYSQL_HOST,
+  user: process.env.MYSQL_USER,
+  password: process.env.MYSQL_PASSW,
+  database: process.env.MYSQL_DDB,
 });
 
 pool.connect((err) => {
@@ -30,6 +30,7 @@ app.use(cors());
 
 // Routes
 app.use("/api", require("./routes/users"));
+app.use("/api", require("./routes/auth"));
 
 const PORT = process.env.PORT || 5000;
 
