@@ -36,6 +36,7 @@ pool
 app.use("/api", require("./routes/users"));
 app.use("/api", require("./routes/auth"));
 app.use("/api", require("./routes/geolocRoute"));
+app.use("/api", require("./routes/sessions"));
 
 const PORT = process.env.PORT || 5002;
 
