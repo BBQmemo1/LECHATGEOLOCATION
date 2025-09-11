@@ -32,9 +32,18 @@ pool
     console.error("erreur", err.message);
   });
 
-// routes
-app.use("/api/users", require("./routes/users"));
-app.use("/api/auth", require("./routes/auth"));
+const app = express();
+
+// Body parser
+app.use(express.json());
+
+// Enable cors
+app.use(cors());
+
+// Routes
+app.use("/api", require("./routes/users"));
+app.use("/api", require("./routes/auth"));
+app.use("/api", require("./routes/geoloc"));
 
 // Route de test
 app.get("/api", (req, res) => {
