@@ -1,0 +1,418 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Wrapper pour toute la page d'accueil */
+.blocAccueil {
+
+  margin-top: 175px;
+
+  height: 100vh;
+  /* prend toute la hauteur de la fenêtre */
+  text-align: center;
+  padding: 20px;
+  /* un petit padding pour mobile */
+  height: 100%;
+}
+
+/* Accueil - texte et boutons plus gros */
+.blocAccueil h2 {
+  font-size: 40px;
+  /* titre plus grand */
+}
+
+.blocAccueil p {
+  font-size: 24px;
+  /* paragraphe plus grand */
+  margin-bottom: 20px;
+  /* espace sous le texte */
+}
+
+.blocAccueil .boutonMain,
+.blocAccueil .boutonSessionCreate {
+  font-size: 22px;
+  /* boutons plus grands */
+  padding: 15px 30px;
+  /* padding plus large pour les boutons */
+}
+
+.blocAccueil {
+  padding: 40px;
+  /* un peu plus de padding autour */
+}
+
+
+/* ---------- THEMES ---------- */
+
+/* Joueur par défaut */
+/* Thème Joueur */
+.theme-joueur {
+  background: linear-gradient(to top, #7da2c7, #E3F2FD);
+  min-height: 100vh;
+}
+
+.theme-joueur .interfaceUser h2 {
+  color: #1976D2;
+}
+
+.theme-joueur .interfaceUser p {
+  color: #212121;
+}
+
+.theme-joueur .flecheDirection {
+  background-color: #1976D2;
+}
+
+.theme-joueur .boutonMain {
+  background-color: #1976D2;
+  color: #ffffff;
+}
+
+.theme-joueur .boutonMain:hover {
+  background-color: #ffffff;
+  color: #1976D2;
+}
+
+.theme-joueur .boutonSessionCreate {
+  background-color: #ffffff;
+  color: #1976D2;
+}
+
+.theme-joueur .boutonSessionCreate:hover {
+  background-color: #1976D2;
+  color: #ffffff;
+}
+
+.theme-joueur .navBoutons {
+  color: #1976D2;
+}
+
+.theme-joueur .burger span {
+  background-color: #212121;
+}
+
+.theme-joueur .cardinal {
+  color: #212121;
+}
+
+/* Thème Chat */
+.theme-chat {
+  background: linear-gradient(to top, #ff8a80, #ff5252);
+  min-height: 100vh;
+}
+
+.theme-chat .interfaceUser h2 {
+  color: #ffebee;
+}
+
+.theme-chat .interfaceUser p {
+  color: #ffcdd2;
+}
+
+.theme-chat .flecheDirection {
+  background-color: #d32f2f;
+}
+
+.theme-chat .boutonMain {
+  background-color: #d32f2f;
+  color: #ffffff;
+}
+
+.theme-chat .boutonMain:hover {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+.theme-chat .boutonSessionCreate {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+.theme-chat .boutonSessionCreate:hover {
+  background-color: #d32f2f;
+  color: #ffffff;
+}
+
+.theme-chat .navBoutons {
+  color: #d32f2f;
+}
+
+.theme-chat .burger span {
+  background-color: #660000;
+}
+
+.theme-chat .cardinal {
+  color: #660000;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  font-size: 28px;
+  text-decoration: none;
+}
+
+.header a {
+  text-decoration: none;
+}
+
+/* Nav desktop */
+.navChat {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.navBoutons {
+  font-weight: bold;
+  font-size: 18px;
+  transition: color 0.3s;
+  border: none;
+  font-family: poppins;
+}
+
+/* Burger menu */
+.burger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.burger span {
+  width: 25px;
+  height: 3px;
+  border-radius: 5px;
+}
+
+/* ---------- CONTENU PRINCIPAL ---------- */
+.interfaceUser {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 15px;
+}
+
+.interfaceUser h2 {
+  margin: 10px 0;
+  font-size: 32px;
+}
+
+.interfaceUser p {
+  font-size: 18px;
+}
+
+/* ---------- CADRE ET FLÈCHE ---------- */
+.cadreInvisible {
+  width: 250px;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.cardinal {
+  position: absolute;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.north {
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.south {
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.east {
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.west {
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.flecheDirection {
+  width: 70px;
+  height: 120px;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  transition: transform 0.5s ease-in-out;
+}
+
+/* ---------- BOUTONS ---------- */
+.boutonMain,
+.boutonSessionCreate {
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  margin: 5px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ---------- INPUTS ---------- */
+.labelJeu {
+  border-radius: 50px;
+  height: 38px;
+  width: 90%;
+  max-width: 320px;
+  margin-bottom: 25px;
+  padding: 8px 15px;
+  border: 1px solid #ccc;
+}
+
+.containerCreateSession {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.labelJeu1 {
+  margin-bottom: 25px;
+  font-size: 20px;
+}
+
+/* ---------- MEDIA QUERIES ---------- */
+@media (max-width: 768px) {
+  .burger {
+    display: flex;
+  }
+
+  .navChat {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+  }
+
+  .navChat.open {
+    display: flex;
+  }
+
+  .navBoutons {
+    padding: 10px 0;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 425px) {
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .interfaceUser h2 {
+    font-size: 24px;
+  }
+
+  .interfaceUser p {
+    font-size: 16px;
+  }
+
+  .cadreInvisible {
+    width: 200px;
+    height: 200px;
+  }
+
+  .flecheDirection {
+    width: 50px;
+    height: 90px;
+  }
+
+  .boutonMain,
+  .boutonSessionCreate {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 320px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .navChat {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .navChat.active {
+    display: flex;
+  }
+
+  .navBoutons {
+    font-size: 14px;
+  }
+
+  .interfaceUser h2 {
+    font-size: 20px;
+  }
+
+  .interfaceUser p {
+    font-size: 14px;
+  }
+
+  .cadreInvisible {
+    width: 160px;
+    height: 160px;
+  }
+
+  .flecheDirection {
+    width: 40px;
+    height: 70px;
+  }
+
+  .boutonMain,
+  .boutonSessionCreate {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+}
