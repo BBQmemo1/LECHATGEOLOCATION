@@ -32,13 +32,12 @@ pool
     console.error("erreur", err.message);
   });
 
-
 // Routes
 app.use("/api", require("./routes/users"));
 app.use("/api", require("./routes/auth"));
 app.use("/api", require("./routes/geolocRoute"));
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5002;
 
 app.listen(PORT, () =>
   console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`)
