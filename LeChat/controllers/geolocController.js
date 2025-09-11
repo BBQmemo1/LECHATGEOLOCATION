@@ -1,7 +1,6 @@
 const geolocService = require("../services/geolocService");
-const pool = require("../config/db");
 
-exports.distance = (req, res) => {
+const distance = (req, res) => {
   const { lat1, lon1, lat2, lon2 } = req.body;
 
   if (!lat1 || !lon1 || !lat2 || !lon2) {
@@ -12,7 +11,7 @@ exports.distance = (req, res) => {
   res.json({ distance_m: d });
 };
 
-exports.bearing = (req, res) => {
+const bearing = (req, res) => {
   const { lat1, lon1, lat2, lon2 } = req.body;
 
   if (!lat1 || !lon1 || !lat2 || !lon2) {
@@ -23,7 +22,7 @@ exports.bearing = (req, res) => {
   res.json({ bearing_deg: angle });
 };
 
-exports.nearestUser = async (req, res) => {
+const nearestUser = async (req, res) => {
   const { userId } = req.params;
 
   try {
@@ -32,4 +31,10 @@ exports.nearestUser = async (req, res) => {
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
+};
+
+module.exports = {
+  distance,
+  bearing,
+  nearestUser,
 };

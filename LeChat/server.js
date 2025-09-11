@@ -32,29 +32,13 @@ pool
     console.error("erreur", err.message);
   });
 
-const app = express();
-
-// Body parser
-app.use(express.json());
-
-// Enable cors
-app.use(cors());
 
 // Routes
 app.use("/api", require("./routes/users"));
 app.use("/api", require("./routes/auth"));
-app.use("/api", require("./routes/geoloc"));
+app.use("/api", require("./routes/geolocRoute"));
 
-// Route de test
-app.get("/api", (req, res) => {
-  res.json({
-    message: "API fonctionnelle !",
-    version: "1.0.0",
-    timestamp: new Date().toISOString(),
-  });
-});
-
-const PORT = process.env.PORT || 5002;
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () =>
   console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`)
